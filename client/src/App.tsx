@@ -1,0 +1,62 @@
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/NotFound";
+import { Route, Switch } from "wouter";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import ArticleHaifa from "./pages/ArticleHaifa";
+import ArticleJoeJonas from "./pages/ArticleJoeJonas";
+import ArticleTaylor from "./pages/ArticleTaylor";
+import ArticleLabubu from "./pages/ArticleLabubu";
+import ArticleAIJakePaul from "./pages/ArticleAIJakePaul";
+import ArticleYoumiRein from "./pages/ArticleYoumiRein";
+
+
+function Router() {
+  return (
+    <Switch>
+      <Route path={"/"} component={Home} />
+      <Route path={"/about"} component={About} />
+      <Route path={"/contact"} component={Contact} />
+      <Route path={"/privacy"} component={Privacy} />
+      <Route path={"/terms"} component={Terms} />
+      <Route path={"/article/haifa"} component={ArticleHaifa} />
+      <Route path={"/article/joe-jonas"} component={ArticleJoeJonas} />
+      <Route path={"/article/taylor-swift"} component={ArticleTaylor} />
+      <Route path={"/article/labubu"} component={ArticleLabubu} />
+      <Route path={"article/ai-jake-paul"} component={ArticleAIJakePaul} />
+      <Route path={"article/youmi-rein"} component={ArticleYoumiRein} />
+      <Route path={"/404"} component={NotFound} />
+      {/* Final fallback route */}
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+// NOTE: About Theme
+// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
+//   to keep consistent foreground/background color across components
+// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+
+function App() {
+  return (
+    <ErrorBoundary>
+      <ThemeProvider
+        defaultTheme="light"
+        // switchable
+      >
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
+  );
+}
+
+export default App;
